@@ -441,7 +441,7 @@ const burst = () => {
 const send = async () => {
   const el = qs[R], btn = el.querySelector("[data-send]");
   btn.disabled = true; btn.textContent = "Enviando…"; el.querySelector(".err").textContent = "";
-  const payload = {...data, origem: location.href, enviadoEm: new Date().toLocaleString("pt-BR"), website: $("form").website.value};
+  const payload = {...data, pagina: location.href, enviadoEm: new Date().toLocaleString("pt-BR"), website: $("form").website.value};
   try {
     await fetch(SCRIPT_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload)});
     $("doneT").textContent = `Inscrição recebida, ${first()}.`;
