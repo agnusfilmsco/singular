@@ -195,6 +195,56 @@ body.loading .app,body.failed .app{display:none}
 body:not(.loading) #loading,body:not(.failed) #failed{display:none}
 .upl{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:42}
 .studio .logo .lgimg{height:28px;width:auto;align-self:flex-start}
+/* briefing criativo */
+.bcta{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--s2)}
+.bcta .c ul{margin:var(--s1) 0 0;padding-left:18px;color:#cfccc6;font-size:15px;line-height:1.7}
+.bcta .go{background:var(--or);color:#0b0b0b;border-radius:16px;padding:var(--s4);display:flex;flex-direction:column;justify-content:space-between;gap:var(--s4)}
+.bcta .go b{font:800 24px/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.bcta .go small{font-size:14px}
+.links a{color:var(--or);overflow-wrap:anywhere}
+.bf{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;flex-direction:column}
+.bf.on{display:flex;animation:bfin .4s ease}
+@keyframes bfin{from{opacity:0}}
+.bf .bar2{height:4px;background:var(--line)}.bf .bar2 i{display:block;height:100%;width:0;background:var(--or);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.bf .tb{display:flex;justify-content:space-between;align-items:center;padding:14px max(5vw,16px);font-size:14px;color:var(--mute)}
+.bf .x{width:44px;height:44px;border-radius:50%;border:1px solid #3a3936;background:transparent;cursor:pointer;font-size:20px}
+.bf .stage2{flex:1;display:flex;align-items:flex-start;overflow-y:auto;padding:16px 0 48px}
+#bqs{width:100%;margin-block:auto}
+.bq{width:100%;max-width:760px;margin:0 auto;padding:0 max(5vw,16px);display:none}
+.bq.on{display:block;animation:bqup .5s cubic-bezier(.2,.8,.2,1)}
+.bq.back{animation:bqdown .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes bqup{from{opacity:0;transform:translateY(36px)}}@keyframes bqdown{from{opacity:0;transform:translateY(-36px)}}
+.bq .n{color:var(--or);font-weight:600;font-size:15px;margin-bottom:var(--s3);display:flex;gap:var(--s1);align-items:center}
+.bq h2{font-size:clamp(28px,4vw,42px);font-weight:800}
+.bq .help{color:var(--mute);margin:var(--s2) 0 0;font-size:16px;max-width:56ch}
+.bq input[type=text],.bq input[type=url],.bq textarea{width:100%;margin-top:28px;background:transparent;border:0;border-bottom:2px solid #3a3936;padding:var(--s2) 0;font:500 clamp(20px,2.4vw,26px)/1.3 "Inter Tight",sans-serif;outline:none;border-radius:0}
+.bq textarea{resize:none;min-height:110px;font-size:clamp(18px,2vw,22px)}
+.bq input:focus,.bq textarea:focus{border-color:var(--or)}
+.bq ::placeholder{color:#4a4844}
+.bq .lk input{margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:28px}
+.chip{min-height:48px;padding:0 18px;border-radius:99px;border:1px solid #3a3936;background:var(--card);cursor:pointer;font-size:16px;transition:all .2s}
+.chip[aria-pressed=true]{border-color:var(--or);background:rgba(244,58,15,.14)}
+.chip[aria-pressed=true]::before{content:"✓ ";color:var(--or)}
+.pgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s1);margin-top:28px}
+.pslot{position:relative;aspect-ratio:4/5;border-radius:12px;border:1px dashed #3a3936;background:var(--card);overflow:hidden;display:grid;place-items:center;color:#55534f;font-size:13px;text-align:center}
+.pslot img{width:100%;height:100%;object-fit:cover}
+.pslot.add{cursor:pointer;border-color:#5a5853;color:var(--ink)}.pslot.add:hover{border-color:var(--or)}
+.pslot .rm{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;cursor:pointer}
+.pslot.old{border-style:solid;border-color:var(--line)}
+.pcount{margin-top:var(--s2);font-size:14px;color:var(--mute)}
+.bact{display:flex;align-items:center;gap:var(--s3);margin-top:28px;flex-wrap:wrap}
+.bok{display:inline-flex;align-items:center;gap:var(--s1);min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--or);color:#0b0b0b;font-weight:700;cursor:pointer;font-size:16px}
+.bok:disabled{opacity:.6;cursor:wait}
+.bskip{background:none;border:0;color:var(--mute);cursor:pointer;font-size:15px;text-decoration:underline;min-height:44px}
+.berr{color:#ff8a66;font-size:15px;margin-top:var(--s2);min-height:22px}
+.brev{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--line)}
+.brev li{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) auto;gap:var(--s3);align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.brev .k{font-size:14px;color:var(--mute)}.brev .v{font:600 16px/1.4 "Inter Tight",sans-serif;overflow-wrap:anywhere;white-space:pre-line}
+.brev button{background:none;border:0;color:var(--or);font-weight:600;cursor:pointer;min-height:40px}
+.bprog{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:28px}.bprog i{display:block;height:100%;width:0;background:var(--or);transition:width .4s}
+@media(max-width:800px){.bcta{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.brev li{grid-template-columns:minmax(0,1fr) auto}.brev .k{grid-column:1/-1}}
 </style>
 </head>
 <body class="loading">
@@ -243,6 +293,12 @@ body:not(.loading) #loading,body:not(.failed) #failed{display:none}
 </footer>
 </div>
 
+<div class="bf" id="bf" role="dialog" aria-modal="true" aria-label="Briefing criativo">
+  <div class="bar2"><i id="bprog"></i></div>
+  <div class="tb"><span>Singular · Briefing criativo</span><button class="x" type="button" id="bclose" aria-label="Fechar">×</button></div>
+  <div class="stage2"><div id="bqs"></div></div>
+</div>
+<input type="file" id="bfile" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple hidden>
 <input type="file" id="file" accept="image/*" multiple hidden>
 <div class="lb" id="lb" role="dialog" aria-label="Foto ampliada"><img id="lbImg" alt=""><button class="x" type="button" data-lb="x" aria-label="Fechar">×</button><button class="pv" type="button" data-lb="p" aria-label="Anterior">←</button><button class="nx" type="button" data-lb="n" aria-label="Próxima">→</button><small id="lbCount"></small></div>
 <div class="toast" id="toast" role="status"></div>
@@ -254,13 +310,13 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwtTYDf0FbVuabin8TKx
 const LOGO_D = "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FtYWRhXzEiIGRhdGEtbmFtZT0iQ2FtYWRhIDEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDM0NjguOTMgNTQ5LjM5Ij4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiAjZmZmOwogICAgICB9CgogICAgICAuY2xzLTIgewogICAgICAgIGZpbGw6ICMxZTFlMWU7CiAgICAgIH0KICAgIDwvc3R5bGU+CiAgPC9kZWZzPgogIDxnPgogICAgPHBhdGggY2xhc3M9ImNscy0yIiBkPSJNMTgxLjI3LDUxMy4wOEg0Mi4yNkwyMzkuMDQsNTkuODVoMTU5Ljk2bDE5Ni43OCw0NTMuMjNoLTE0Mi4xOWwtMzMuNjQtODIuNTJoLTIwNi45NGwtMzEuNzQsODIuNTJaTTMxNy4xMiwxNjMuMzJsLTY0Ljc1LDE2NS42OGgxMjkuNDlsLTY0Ljc1LTE2NS42OFoiLz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTU2MC44NywyODkuMDFjMC01Mi4wNSwxMS4zMi05NS45NSwzMy45Ni0xMzEuNzEsMjIuNjMtMzUuNzYsNTQuMTYtNjIuODQsOTQuNTgtODEuMjUsNDAuNDEtMTguNDEsODYuODYtMjcuNjEsMTM5LjMzLTI3LjYxLDQ2Ljk3LDAsODYuNTQsNi41NywxMTguNywxOS42OCwzMi4xNSwxMy4xMiw1Ny43NiwzMC45LDc2LjgxLDUzLjMyLDE5LjA0LDIyLjQzLDMyLjE1LDQ3LjYxLDM5LjM2LDc1LjU0bC0xMzcuMTEsMTIuN2MtNi43Ny0xOS4wNC0xOC4yLTMyLjktMzQuMjgtNDEuNTgtMTYuMDktOC42Ny0zOC4wOS0xMy4wMS02Ni4wMi0xMy4wMS00MS44OSwwLTczLjMyLDExLjIyLTk0LjI2LDMzLjY0LTIwLjk1LDIyLjQ0LTMxLjQyLDU0LjgxLTMxLjQyLDk3LjEyLDAsNDUuMjksMTEuNjMsNzguNjEsMzQuOTEsOTkuOTgsMjMuMjcsMjEuMzcsNTkuNDUsMzIuMDYsMTA4LjU0LDMyLjA2LDM5Ljc3LDAsNzMuNjMtNS4wOCwxMDEuNTYtMTUuMjN2LTUyLjY5aC0xMDMuNDd2LTk2LjQ5aDIyOS4xNXYyMDkuNDhjLTYzLjQ4LDQxLjA1LTEzOS4wMiw2MS41Ny0yMjYuNjEsNjEuNTdzLTE1OS45Ni0yMC40MS0yMDkuNDgtNjEuMjZjLTQ5LjUxLTQwLjgzLTc0LjI3LTk4LjkxLTc0LjI3LTE3NC4yNFoiLz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTExMTMuMTIsNTkuODVoMTIxLjg4bDIyNi42MSwyNzIuMzJWNTkuODVoMTI5LjQ5djQ1My4yM2gtMTIxLjg4bC0yMjYuNjEtMjcyLjMydjI3Mi4zMmgtMTI5LjQ5VjU5Ljg1WiIvPgogICAgPHBhdGggY2xhc3M9ImNscy0yIiBkPSJNMTY0NC40MiwzMTQuNFY1OS44NWgxMzcuMTF2MjY1LjMzYzAsMzAuNDcsNy43Miw1Mi45LDIzLjE3LDY3LjI5LDE1LjQ0LDE0LjM5LDM5Ljg4LDIxLjU4LDczLjMyLDIxLjU4czU4LjUtNy4xOSw3My45NS0yMS41OGMxNS40NC0xNC4zOCwyMy4xNy0zNi44MiwyMy4xNy02Ny4yOVY1OS44NWgxMzcuMTF2MjU0LjU0YzAsNzQuNDktMjAuMSwxMjguMTMtNjAuMywxNjAuOTItNDAuMjEsMzIuOC05OC4xOCw0OS4xOS0xNzMuOTMsNDkuMTlzLTEzMy4wOS0xNi40LTE3My4yOS00OS4xOWMtNDAuMjEtMzIuNzktNjAuMy04Ni40My02MC4zLTE2MC45MloiLz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTI0NjMuOTEsMzgyLjk1YzAtMTAuNTctNC42Ni0xOS4xNC0xMy45Ny0yNS43MS05LjMyLTYuNTYtMjQuNTUtMTEuMzItNDUuNy0xNC4yOGwtODEuMjUtMTIuMDZjLTYyLjYzLTkuNzMtMTA4LjIzLTI2LjAzLTEzNi43OS00OC44OC0yOC41Ny0yMi44NS00Mi44NS01NC4xNi00Mi44NS05My45NSwwLTQ0LjAxLDIwLTc4LjI5LDU5Ljk5LTEwMi44MywzOS45OS0yNC41NCw5NS4xMS0zNi44MiwxNjUuMzYtMzYuODIsMTI5LjkxLDAsMjAyLjcsNDUuNSwyMTguMzYsMTM2LjQ4bC0xMzAuMTMsMTIuN2MtNi43OC0xOC42Mi0xNy4zNi0zMi4wNi0zMS43NC00MC4zMS0xNC4zOS04LjI1LTM0LjctMTIuMzgtNjAuOTQtMTIuMzgtMjcuOTMsMC00OS40MSwzLjM5LTY0LjQzLDEwLjE2LTE1LjAzLDYuNzctMjIuNTMsMTYuNS0yMi41MywyOS4yLDAsMTAuNTgsNC4wMiwxOC42MywxMi4wNiwyNC4xMiw4LjAzLDUuNSwyMi44NSw5Ljk1LDQ0LjQ0LDEzLjMzbDk5LjAyLDE1Ljg3YzU4LjgyLDkuMzEsMTAxLjM1LDI1LjA3LDEyNy41OSw0Ny4yOSwyNi4yMywyMi4yMiwzOS4zNiw1My40MywzOS4zNiw5My42MywwLDQ4LjI0LTE5LjQ3LDg0LjY0LTU4LjQsMTA5LjE4LTM4Ljk0LDI0LjU1LTk2LjI4LDM2LjgyLTE3Mi4wMiwzNi44Mi0xNDguOTYsMC0yMjguMzEtNTIuODktMjM4LjA0LTE1OC42OWgxMzQuNTdjOC4wMyw0MS40OCw0Mi43NCw2Mi4yMSwxMDQuMSw2Mi4yMXM5My45NS0xNS4wMiw5My45NS00NS4wN1oiLz4KICAgIDxnPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik0yNzM5LjEsMjIwLjE5Yy00NC4yMSwwLTgwLjE3LTM1Ljk2LTgwLjE3LTgwLjE3czM1Ljk2LTgwLjE3LDgwLjE3LTgwLjE3LDgwLjE3LDM1Ljk2LDgwLjE3LDgwLjE3LTM1Ljk2LDgwLjE3LTgwLjE3LDgwLjE3Wk0yNzM5LjEsODMuNjVjLTMxLjA5LDAtNTYuMzgsMjUuMjktNTYuMzgsNTYuMzhzMjUuMjksNTYuMzgsNTYuMzgsNTYuMzgsNTYuMzgtMjUuMjksNTYuMzgtNTYuMzgtMjUuMjktNTYuMzgtNTYuMzgtNTYuMzhaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTI3NjMuNzUsMTcwLjU0Yy01LjY4LDUuNDctMTMuNDYsOC4yLTIzLjM2LDguMi0xMC43MywwLTE5LjM2LTMuNTUtMjUuOS0xMC42NC02LjU0LTcuMDktOS44MS0xNi40OS05LjgxLTI4LjE5LDAtMTEuMDcsMy4zLTIwLjI4LDkuOTEtMjcuNjEsNi42MS03LjM0LDE1LjQxLTExLDI2LjQyLTExLDguNzksMCwxNi4xNiwyLjQ5LDIyLjExLDcuNDcsNS45NSw0Ljk4LDkuMjQsMTEuMzIsOS44NiwxOWgtMTUuODljLS44My00LjA4LTIuNjgtNy4yNS01LjU1LTkuNS0yLjg3LTIuMjUtNi40OS0zLjM3LTEwLjg1LTMuMzdzLTguMjksMS4yNi0xMS4zNywzLjc5Yy0zLjA4LDIuNTMtNS4yNCw1LjYyLTYuNDksOS4yOS0xLjI0LDMuNjctMS44Nyw3LjY4LTEuODcsMTIuMDQsMCw3LjYxLDEuNzcsMTMuNjksNS4yOSwxOC4yMiwzLjUzLDQuNTMsOC4yNyw2LjgsMTQuMjIsNi44LDkuOSwwLDE1LjU0LTUuNTQsMTYuOTItMTYuNjFoMTYuMDljLS44Myw5LjI3LTQuMDksMTYuNjQtOS43NiwyMi4xMVoiLz4KICAgIDwvZz4KICA8L2c+CiAgPHJlY3QgY2xhc3M9ImNscy0yIiB4PSIyODg1LjU2IiB5PSI0OC40MyIgd2lkdGg9IjU0My44MyIgaGVpZ2h0PSI0NzYuMDgiLz4KICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0zMTA5LjQsNDIzLjYzYy0zLjAxLS4xMywyLjk2LDMuNjctMTYuMjgsMS45Mi00Ljk1LS40NS04LjgxLTMuNzYtOS4zOS04Ljg2LS4yMy0yLjA0LS45NS00LjcxLTIuOTItNS4zMS0uNjQuNzUtMi40OCwyLjM1LTMuMjUsMS41Mi0xLjMyLTEuNDMtMi4zOS0zLjUtMi42MS01LjQ2bC0uOTUtOC42Mi02LjQ5LTI0LjY3Yy0xLjc5LTYuODEtNC4xMi0xMy4wOS02LjkyLTE5LjQ3LTEuMjItMi43Ny0xLjAyLTUuODMtLjEyLTguNTlsNC0xMi4yNS42Ni00LjQxYy4wNi0uMzkuMzMtMS42OC0uMDYtMS42NWwtMi4xNy4xNS0xLjE5LTQuMDJjLTEsMi40My0zLjc4LDExLjA0LTcuODYsOS4yNGwtMS42NCw0LjcxYy0xLjE3LDMuMzQtMi45Miw2LjUyLTUuODEsOC41Mi0uMzMuMjMtMS4wMi41LTEuMzIuNDUtLjM4LS4wNi0uNTgtLjg3LTEtMS45LTQuMzYsMy41Ni0xLjgyLDIuNzctNy40LDcuMTktMS42MSwxLjI3LTMuMTUsMi4xNy01LjI5LDIuNjgtMi4xMiw2LjAzLTQuNzMsMTIuMi01LjgxLDE4LjYyLTEuMzksOC4yNS0xLjQyLDE2LjQxLS45MSwyNC43MWwuNywxMS4zNmMuMjUsNC4wNSwyLjU0LDcuNTQsNC4yNSwxMS4wM2wzLjE3LDYuNDVjMS4yMSwyLjQ2LDMuMDcsNi4yLDEuNDMsOC42Ny0xLjE5LDEuNzktNC4wNi0uMDgtNS40My0xLjIxLS4zMi41My0uODUsMi4yNi0xLjU5LDIuMzktNS40OCwxLjAxLTExLjg5LDAtMTYuODQtMi43NC04LjM0LTQuNjMtMy40Ny0xMi44OC02LjItMTYuNzctMS4yLjQxLTIuODIuODMtMy42LjMyLTEuOTgtMy44MS0xLjAzLTcuNjUuMDgtMTEuNDQsMy43My0xMi43MywzLjgzLTMwLjEyLDMuMjYtNDMuNDYtLjA1LTEuMjItLjc4LTIuMzItMS4yMi0zLjQtMS44OC00LjYxLTEuNzQtMTAuMjUuNzItMTQuNjRsNC4xMy03LjM3LTMuNjgtLjE0Yy0uODUtMywyLjg0LTcuMzEsMy4yLTExbC0zLjMsMS4zMmMtLjctNS41OCwxLjg2LTYuODMsMS4wMy0xMi41M2wtMS41OSwxLjE0Yy0yLjc5LTYuNzguMy03LjE2LS4xNS0xMy4zNWwtNC4xNywzLjQzYy0xLjMxLTMuMTEtLjk0LTUuNzEtLjAzLTguNjYuNS0xLjYxLjE0LTIuNzItLjI0LTQuNDItLjU2LTIuNTEuMy01LjM2LjQzLTguMTYtMS4wMiwxLjM2LTEuOTIsMi42NC0zLjI3LDMuMS0xLjQ2LTUuNzUsMi43MS0xMC40NCwyLjY1LTE0LjhsLTEuNDguNjRjLTEuNTIuNjUtLjEzLTguMTYuNzUtOS43M2wtMS40NS0xLjM2Yy4xNS0yLjg2Ljc1LTUuNDksMS42NS04LjE2LS44NS43NC0xLjgxLDEuNTQtMi43MywxLjIzLS4wMS0xLjcyLjI5LTMuNTQuODEtNS4wNmwyLjY2LTcuNzRjLTEuMDQuNTgtMS44OCwxLjA1LTIuNDIuODgtLjQ5LTYuMDQsMi43My0xMC45LDYuNDgtMTUuMTQsMS4xMy0xLjI3LDIuMzEtMy41MSwzLjEzLTUuMTIuNzQtMS40NS0uOTItMy4zOCw3LjQ4LTEwLjQybC0zLjI4LS42OWMxLjI0LTMuOCw3LjgxLTYuMTgsMTAuNzItNy45OWwtLjY1LTEuNjZjLS4yNi0uNjcsMS42NS0uOTgsMy4zNi0zLjU3LDEtMS41MiwzLjI2LTIuMjksNC4zOS0zLjU2LDEuMS0xLjIzLDEuOTEtMi43MywzLjgzLTMuMDhsNi44OC0xLjI2Yy41Ni0xLjY1LDEuOS0yLjIyLDMuMjctMy4xMSwyLjYyLTEuNyw0Ljg5LTMuNDgsOC40Mi0yLjgzLDEuOC4zMywzLjIzLS41OSw0Ljc5LTEuNDUsMy4wNy0xLjY4LDcuMDItLjk3LDEwLjMtMS41OS45NS0uNzksMi4zNC0xLjk0LDMuNzQtMS44NWwzLjM4LjE5Yy4xLS43NC42LTEuNjEsMS4xNi0xLjc1LDcuNTEtMS45Niw5LjcxLDIuMDgsMTYuOTUsMS42OGwtLjA1LTEuMDJjLS4wOS0xLjcyLDUuNjctMS41Nyw5LjU3LjU3LDEuMzguNzYsMi42Mi42Myw0LjAyLS41NmwzLjAzLDEuMzljNC42Ny0yLjY4LDQuOTcuNjIsMTIuNzYuODcsMi45Ni4wOSw1LjQ4LS44LDguMTcsMS4xOCwyLjg5LDIuMTIsNS4yOS0uNjEsOC41MSwxLjMsMi4zNCwxLjM4LDQuNTYsMS4wNCw3LjA0LjgzbDUuNzgsMmM0LjIzLTQuMTQsOC4wOCwxLjU5LDEwLjM0LjU4LDUuNTEtMi40OCw1LjY2LDIuMTMsOC43MS40OCwxLjIxLS42NSwyLjI4LS4yOCwzLjU5LjEzbDQuMDktLjgzLDMuMjEtLjYzYzEuOTItLjM4LDQuNTUtLjEzLDYuNi0uMjcsMS4zNi0xLjM4LDMuMjYtMi43MSw1LjQ3LTIuMTZsNC41NiwxLjEzYzMuMjQtMy4yMSw3LjY0LS4xNSwxMC45NS42OWwuMjUtMi4yNWMuMTctMS41OCw1LjA2LTEuMDYsNy4zOCwyLjMyLjk3LTIuMTksMS45NC00LjQ0LDMuNTQtNi4wMS4zOS0uMzgsMi4wMy0uNjIsMi4yNC0uMWwxLjA5LDIuNjdjLjI0LTIuNzYsMy45NC0zLjIsNC43NC00Ljc2bDMuNTgtNy4wMmMuODUtMS42Ny4yNS00LDIuMTItNS43Mmw1LjI3LTQuODVjLTguNTctMS43LTE0Ljk5LTguNTItMjAuMTUtMTUuNDItLjU3LS43Ni0uNzgtMi43OC0uNC0zLjU3LDEuNzctMy43LDguNzEtMy4xOSwxMS45Ny0zLjM3LDUuNzItLjMxLDExLjA3LjA3LDE2LjI3LDIuOTMsMS42MS44OCw0Ljc0LDEuMDYsNS4xOC0xLjI0LjIxLTEuMTEtLjEtMi42MiwxLjM4LTMuMzdsNS42OC0yLjg5YzIuMjUtMS4xNCwzLjk1LTIuNjksNi41MS0zLjEyLDMuOTMtNC4wNSw0LjQ5LTMuNTcsMTAuNy0yLjc3bDIuOTQtMS45MWMyLjI5LTEuNDksNC4yOC4zNyw2LjQxLDEuMTlsMy43Mi4wOWMyLjQ2LjA2LDUuNDEtLjk4LDcuOC0uMiwyLjI2Ljc0LDQuMjMsMS4zMyw2LjYsMS42OWwxLjk3LDEuODljMi4wNy40MiwzLjA0LDEuNTYsNC40NiwyLjg0bDIuODIsMi41NmMxLjYxLDEuNDYsMi42NSwzLjQsMy41Nyw1LjU2LDMuNTgtMS4xNyw3LjE1LTIuOTEsMTAuOS0zLjIxLDUuMzUtLjQyLDEwLjYuMTQsMTUuOTEuNzcsMS4xOS4xNCwyLjcyLDEuMjksMy4yLDIuMTEuNTIuODkuMjIsMy4wMi0uNDUsMy45OC01LjQ4LDcuODUtMTQuMjMsMTUuMzEtMjQuNiwxNS4zMWwxMC4zMSwxMy4xOGMzLjE2LDQuMDQsNS40Myw3LjYsNS45NSwxMi44Ni4yMiwyLjIyLDIuMDYsNy4zMS0xLjk3LDguMzEtMS40NCw1LjktNy40LDkuODItMTMuNDUsNy43OWwtNS43My0xLjkyLTguNTksMS4zOGMyLjQ0LDQuMTEsMy45NSw4LjYxLDIuNjEsMTMuMTYtMS40MSw0Ljc4LDMuMDIsNy42OSwyLjUxLDEyLjE0bC0uNTgsNS4wM2MtLjMzLDIuOTIuODMsNS40LS42Nyw4LjU1bC0zLjM2LTMuNzljLS4xMywxLjU2LjQ2LDIuNDYsMS4xOSwzLjUyLDMuNjQsNS4yMyw1LjYxLDExLjU2LDMuNTYsMTcuNzktMi4xOS0xLjk1LTMuMzItMy4zMS01LjQzLTQuNjhsNC42MSw2Ljc0Yy42Ljg3LjE4LDMuMjMtLjgsMy4yOWwtNC42NS0yLjk5YzIuNDksNS43OCwzLjg3LDExLjg5LDIuMjIsMTcuNDYtLjEyLjM5LS44LDEuMS0xLjA1Ljk1cy0uODItLjU0LTEuMDQtLjhsLTMuOTEtNC41NSwyLjA5LDcuMzljLjc3LDIuNy43Myw1LjYyLTEuNjMsNy43N2wtMi43LTMuNzVjMS45NCw3LjY5LDEuMDIsMTQuNTQtMi45NywyMC44Ny0xLjM3LDIuMTctMi40Miw0LjE5LTUuMjEsNS40NmwtMS4zOS00Ljk3Yy0uODgsMS4zNi0xLjc1LDIuNDgtMi43OSwzLjQzLjM5LDUuMzgtMi43OSwxNi43LTguNjUsMTguMjRsLS40OC0zLjM0Yy0zLjgyLDYuNTYtNi4zMiw5LjY1LTEyLjk1LDEyLjg2LS4zNC4xNy0xLjMxLTEuMDMtMS41MS0uODEtNC45MSw1LjMtMy43NSw5LjE5LTcuMzcsNi44NS0uMDIsMS42Mi0uNSw0LjI3LTEuNjUsNS4zNy0uNDEuNC0xLjkyLS4xNS0yLjI2LS4zOC0xLjAxLDMuOTYtLjkyLDguMjUtNS43Miw5LjMzLDMuMTMsMTAtMi4zOSwxOC0xLjgzLDI1LjQzLjY1LDguNjEsMi4xOCwxNi45MSw0LjQsMjUuMTIsMS41MSw1LjU2LDQuNTksOS43NSw4LjIyLDE0LjAzLDEuMiwxLjQxLDcuMjQsMTEuNDksNC41NiwxMy44OC0uMzUuMzEtMS41Ny40MS0yLjA4LjE2LTEuMDMtLjUxLTEuODcuNzQtMi41NS45NC00Ljk1LDEuNS0xMC41Ny44NC0xNS42Ny0uMjItNC44NC0xLTguMTMtNC45Mi04LjcxLTkuNzItLjI1LTIuMDktLjgyLTQuMjItMS44My01LjktLjg0LjcyLTIuNjMsMS44Ny0zLjA1LDEuMjctMi4zLTMuMzQtMi41Mi03LjY5LTEuNzQtMTEuNTcsMS4zNi02LjgyLDEuMjctMTMuMzcuOTQtMjAuMzQtLjMzLTYuOTgtLjg5LTEzLjU3LTIuMTEtMjAuNDQtLjYtMy4zOS0uNjQtNy4yLTIuNjMtMTAuMDEtLjk1LTEuMzQtMS45NC0yLjEtMS45NC00LjA1LDAtMy4yNC0xLjQ5LjIxLTIuMzYtNy40NC0xLjE5LDMuMjItLjMxLDYuNi0yLjUzLDkuMTItMS4zMywxLjUxLTIuMDcsMi45NS0xLjQ5LDUuMTcsMS43NSw2LjY4LDEuNDgsMTMuNDUtMS4yMywxOS44Mi0zLjcxLDguNzQtMi4zMywyMS42Mi0uNTcsMzAuOTUuMzYsMS45LS4zMSw0LjM3LjI0LDYuMiwyLjksOS42Niw5LjA3LDE0LjYyLDkuNzEsMjIuODMuMDguOTgtLjk1LDIuNTEtMS45MSwyLjQzLTEuOTYtLjE3LTMuMTUtMS4xMi00LjY5LTIuNTguMTItLjMtLjA5LjIzLS4yMy41Ny0uMDkuODctLjIyLDIuMTktLjY2LDIuNjUtMS42NywxLjc2LTIyLjkxLDIuMTQtMjMuNjctOS45Ni0uMTktMy4xLS41My02LjE5LTEuMi05LjAyLTEuNjQuNjQtMi42Ni45Ni0zLjksMS4wNi0xLjUyLTQuODQtLjQ4LTkuMTYsMS4zNy0xMy41OCw0LjQ1LTEwLjY1LDQuNi0yMi42LDIuOTYtMzMuOTItLjU3LTMuOTQtLjk0LTguMDEtMi4xNi0xMS41OGwtMy4zLTMuMDFjLTIuOTIsNC4wMy02LjI4LTUuODItNi43Ni04LjA2bC0xLjY1Ljk1LTMuMTYtNC42MWMtLjcyLTEuMDUtMi4zMy0xLjM2LTIuNjUtMi45NWwtMS4wNy01LjQxLTEuMDIsMS45Yy0uMi4zOC0xLjYyLS4zMS0xLjg2LS43Mi0xLjQ3LTIuNDUtMi4wNi01Ljk3LTIuMjgtOS4zMy00LjY5LDIuMTQtNi4zNCw1LjQ3LTEyLjg0LDUuNzMtLjcxLS40LS42My0xLjg2LS41Mi0zLjI5LTEuNTIsMS4wMy04Ljc5LDcuNTUtMTAuNzgsNC4xMy0uMzYtLjYyLjAxLTEuNzkuMzgtMy4xOC0uNjEuMDYtMi41Mi4yOC0zLjE4LjY5bC0zLjc2LDIuMzctNS44NS0xLjU4LTIuNDMtMy4xOWMtMi4zMywxLjgxLTEwLjE0LDUuNDktMTEuNjksMy44LS4yNC0uMjYtLjExLTEuMy4wOS0xLjZsMS44Ny0yLjg1LTIuNzQtLjc2Yy0xLjc0LDEuOC0zLjI1LDMuMjEtNS4xNCw0LjZsLTMuNzYtMy41MWMtMi40MSwyLjg0LTEsNC43MS00LjI3LDcuNjdsLTIuMDYtLjEzYy0xLjM1LDIuNS0yLjY5LDQuNTQtNS42MSw1Ljc5bC0uNzQtMi4yMWMtMy4zMSwzLjQxLTMuMjQsMTUuMzYtMi41MywxOS41NCwxLjQsOC4zNCw0LjQ2LDE1LjgxLDcuNDQsMjMuNjEsMi4xMSw1LjUyLDQuNDEsMTAuMzYsOC44NCwxNC41LDMuMjMsMy4wMiw4LjI2LDExLjQsNi43OCwxNC41NC0uMi40My0xLjMzLjYxLTIuMDQuNThaIi8+Cjwvc3ZnPg==";
 
 const T = [
-  {id:"alinhamento", t:"Reunião de alinhamento", r:"Uma conversa para entender onde você quer chegar: como quer ser {visto}, a imagem que quer passar ao mercado, a sua ambição e as ideias que você já tem."},
+  {id:"briefing", t:"Briefing criativo", r:"Em vez de uma reunião, você conta como quer ser {visto} e manda suas referências por aqui. Leva uns 10 minutos."},
   {id:"direcao", t:"Direção criativa", r:"O moodboard da sua imagem: paleta, figurino e poses. Você também pode subir fotos de referência aqui."},
   {id:"captacao", t:"Captação no estúdio", r:"Produção e fotos no estúdio, entre 1h e 3h de set. Aqui está tudo para você chegar {tranquilo}."},
   {id:"entrega", t:"Entrega das fotos", r:"As fotos tratadas, prontas para perfil, site, imprensa e LinkedIn."},
   {id:"acompanhamento", t:"Acompanhamento", r:"Quinze dias acompanhando como você usa as fotos e se posiciona."}
 ];
-const MIN_SLOTS = 9;
+const MIN_SLOTS = 9, LIMITE_TXT = 5;
 const token = new URLSearchParams(location.search).get("p") || "";
 let S = null;
 const $ = id => document.getElementById(id);
@@ -307,7 +363,7 @@ const gal = sec => {
   for (let i = 0; i < n; i++) {
     const f = list[i];
     if (f && safeUrl(f.url)) h += `<div class="slot"><img alt="" loading="lazy" referrerpolicy="no-referrer" src="${esc(f.url)}" onload="this.classList.add('ok')"><button class="open" type="button" data-open="${sec}" data-i="${i}" aria-label="Ampliar foto ${i+1}"></button>${f.cliente ? '<span class="who">Enviada por você</span>' : ""}</div>`;
-    else if (i === list.length) h += `<button class="slot empty add" type="button" data-up="${sec}"><span>${astI}Adicionar foto</span></button>`;
+    else if (i === list.length && clientCount(sec) < LIMITE) h += `<button class="slot empty add" type="button" data-up="${sec}"><span>${astI}Adicionar foto</span></button>`;
     else h += `<div class="slot empty"><span>${astI}${sec === "poses" ? "Pose" : "Look"} ${String(i+1).padStart(2,"0")}</span></div>`;
   }
   return h;
@@ -341,14 +397,20 @@ const render = () => {
   const A = S.alinhamento || {}, E = S.estudio || {}, G = S.entrega || {};
   const tbd = (v, f) => v ? esc(v) : `<span style="color:var(--mute)">${f}</span>`;
   const st = i => S.etapas[i]?.status || "next";
-  const s1 = st(0) === "done" || A.imagem || A.meta ? `<div class="cards">
-      <div class="c"><div class="l">Imagem que você quer passar</div><div class="v">${tbd(A.imagem,"Definido na reunião")}</div></div>
-      <div class="c"><div class="l">Ambição</div><div class="v">${tbd(A.meta,"Definido na reunião")}</div></div></div>
-      ${(A.palavras||[]).length ? `<div class="sub">Palavras da sua marca</div><div class="words stg">${A.palavras.map(w => `<span>${esc(w)}</span>`).join("")}</div>` : ""}
-      ${A.ideias ? `<div class="sub">Suas ideias</div><p style="color:#cfccc6;margin:0;white-space:pre-line">${esc(A.ideias)}</p>` : ""}`
-    : `<div class="cards"><div class="c"><div class="l">Para pensar antes da reunião</div><div class="v">Como você quer ser ${g("vista","visto")}? O que as pessoas devem sentir ao olhar para você? Onde quer estar daqui a um ano?</div></div>
-      <div class="c"><div class="l">Quando</div><div class="v">${esc(when(0))}</div></div></div>`;
-  const upBtn = sec => `<button class="pill ghost" type="button" data-up="${sec}">Enviar fotos <span>↑</span></button>`;
+  const Bf = S.briefing || {};
+  const s1 = Bf.enviado ? `<div class="cards">
+      <div class="c"><div class="l">Enviado em</div><div class="v">${esc(Bf.enviado)}</div></div>
+      <div class="c"><div class="l">Como quer ser ${g("vista","visto")}</div><div class="v">${tbd(Bf.palavras,"—")}</div></div>
+      <div class="c"><div class="l">Onde vai usar</div><div class="v">${tbd(Bf.uso,"—")}</div></div></div>
+      <div class="cards">
+      ${Bf.cores ? `<div class="c"><div class="l">Cores</div><div class="v">${esc(Bf.cores)}</div></div>` : ""}
+      ${Bf.evitar ? `<div class="c"><div class="l">Evitar</div><div class="v">${esc(Bf.evitar)}</div></div>` : ""}
+      ${(Bf.links || []).filter(safeUrl).length ? `<div class="c links"><div class="l">Links</div><div class="v">${Bf.links.filter(safeUrl).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\//, "").slice(0, 48))}</a>`).join("<br>")}</div></div>` : ""}</div>
+      ${Bf.extra ? `<div class="sub">Observações</div><p style="color:#cfccc6;margin:0;white-space:pre-line">${esc(Bf.extra)}</p>` : ""}
+      <div class="bact"><button class="pill ghost" type="button" data-brief>Atualizar meu briefing <span>✎</span></button></div>`
+    : `<div class="bcta"><div class="c"><div class="l">O que você vai mandar</div><ul><li>Três palavras de como quer ser ${g("vista","visto")}</li><li>Até ${LIMITE_TXT} fotos de referência</li><li>Até ${LIMITE_TXT} fotos de roupas</li><li>Até 3 links: Pinterest, vídeo ou moodboard</li></ul></div>
+      <div class="go"><div><b>Seu briefing em 10 minutos</b><br><small>${S.etapas[0]?.d ? "Envie até " + esc(fd(S.etapas[0].d)) : "Quanto antes, melhor"}</small></div><button class="pill dark" type="button" data-brief>Começar meu briefing <span>→</span></button></div></div>`;
+  const upBtn = sec => clientCount(sec) >= LIMITE ? `<span class="hint" style="margin:0">Você já enviou ${LIMITE} de ${LIMITE}</span>` : `<button class="pill ghost" type="button" data-up="${sec}">Enviar fotos · ${clientCount(sec)}/${LIMITE} <span>↑</span></button>`;
   const pal = (S.paleta || []).filter(c => /^#[0-9a-f]{6}$/i.test(c.hex));
   const s2 = `
     ${pal.length ? `<div class="sub"><div class="tt">Paleta<small>As cores que vão dominar a imagem</small></div></div>
@@ -357,7 +419,7 @@ const render = () => {
     <div class="gal stg" id="g-figurino"></div>
     <div class="sub"><div class="tt">Poses<small>Referências de como vamos fotografar</small></div>${upBtn("poses")}</div>
     <div class="gal stg" id="g-poses"></div>
-    <p class="hint">Você e a Agnus podem subir fotos de referência aqui. Elas ficam visíveis só para quem tem este link.</p>`;
+    <p class="hint">Você pode enviar até 5 fotos de roupas e 5 de referências de pose. A Agnus completa o moodboard aqui. As fotos ficam visíveis só para quem tem este link.</p>`;
   const mapsQ = safeUrl(E.maps) || (E.endereco ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(E.endereco) : "");
   const waze = E.endereco ? "https://waze.com/ul?navigate=yes&q=" + encodeURIComponent(E.endereco) : "";
   const s3 = `<div class="studio">
@@ -411,6 +473,7 @@ const load = async (fresh) => {
     S = d.projeto;
     document.body.className = "";
     render();
+    if (location.hash === "#briefing" && !(S.briefing && S.briefing.enviado)) setTimeout(() => { document.getElementById("briefing")?.scrollIntoView(); openBf(); }, 600);
   } catch { clearTimeout(timer); fail("Não foi possível abrir agora", "Confira sua conexão e recarregue a página em alguns instantes."); }
 })();
 
@@ -425,7 +488,9 @@ const shrink = async file => {
 };
 let upSec = null;
 $("file").addEventListener("change", async e => {
-  const files = [...e.target.files].slice(0, 12); if (!files.length || !upSec) return;
+  const room = LIMITE - clientCount(upSec);
+  const files = [...e.target.files].slice(0, Math.max(0, room)); if (!files.length || !upSec) { if (room <= 0) toast("Limite de " + LIMITE + " fotos atingido."); return; }
+  if (e.target.files.length > room) toast(`Só cabem mais ${room}. Enviando as primeiras.`);
   let ok = 0;
   for (let i = 0; i < files.length; i++) {
     toast(`Enviando ${i+1} de ${files.length}…`);
@@ -446,6 +511,127 @@ document.addEventListener("click", e => {
   const up = e.target.closest("[data-up]"); if (up) { upSec = up.dataset.up; $("file").value = ""; $("file").click(); return; }
   const op = e.target.closest("[data-open]"); if (op) openLb(op.dataset.open, +op.dataset.i);
 });
+
+/* briefing criativo */
+const LIMITE = 5;
+const clientCount = sec => ((S.fotos && S.fotos[sec]) || []).filter(f => f.cliente).length;
+const BQ = [
+  {k:"palavras", t:"text", q:"Em três palavras, como você quer ser {visto}?", h:"Essas palavras viram o filtro de tudo no ensaio.", ph:"Ex.: segura, próxima, referência", req:true, l:"Como quer ser visto"},
+  {k:"uso", t:"multi", q:"Onde essas fotos vão aparecer?", h:"Marque quantas quiser.", o:["Instagram","LinkedIn","Site","Imprensa","Palestras e eventos","Outro"], req:true, l:"Onde vai usar"},
+  {k:"refs", t:"photos", secao:"poses", q:"Fotos de referência", h:"Até 5 imagens de fotos de que você gosta: luz, enquadramento, poses, clima. Prints do Pinterest valem.", l:"Fotos de referência"},
+  {k:"roupas", t:"photos", secao:"figurino", q:"Roupas que você pensa em usar", h:"Até 5 fotos das peças ou dos looks, no cabide ou no espelho.", l:"Roupas"},
+  {k:"links", t:"links", q:"Tem links para mandar?", h:"Até 3: uma pasta do Pinterest, um vídeo, um moodboard. Vídeos vão sempre por link.", l:"Links"},
+  {k:"cores", t:"long", q:"Quais cores combinam com você ou com a sua marca?", ph:"Ex.: tons terrosos, preto e o azul da minha marca", l:"Cores"},
+  {k:"evitar", t:"long", q:"O que você não quer de jeito nenhum?", h:"Uma pose, um tipo de luz, uma roupa, um fundo…", ph:"Escreva à vontade", l:"Evitar"},
+  {k:"extra", t:"long", q:"Quer contar mais alguma coisa?", ph:"Opcional", l:"Observações"}
+];
+const B = {palavras:"", uso:[], refs:[], roupas:[], links:["","",""], cores:"", evitar:"", extra:""};
+const BR = BQ.length, BD = BQ.length + 1;
+let bcur = 0, bediting = false, bfileFor = null;
+const bfill = t => t.replace("{visto}", g("vista","visto"));
+const thumbs = k => B[k].map((f,i) => `<div class="pslot"><img src="${f.url}" alt=""><button class="rm" type="button" data-rm="${k}" data-i="${i}" aria-label="Remover foto">×</button></div>`).join("");
+const photosHtml = x => {
+  const old = clientCount(x.secao), room = LIMITE - old - B[x.k].length;
+  let h = `<div class="pgrid">`;
+  for (let i = 0; i < old; i++) h += `<div class="pslot old">já enviada</div>`;
+  h += thumbs(x.k);
+  if (room > 0) h += `<button class="pslot add" type="button" data-add="${x.k}">${astI}<span>Adicionar</span></button>`;
+  for (let i = 1; i < room; i++) h += `<div class="pslot"></div>`;
+  return h + `</div><div class="pcount">${old + B[x.k].length} de ${LIMITE} fotos${room <= 0 ? " · limite atingido" : ""}</div>`;
+};
+const bqHtml = (x, i) => {
+  let f = "";
+  if (x.t === "text") f = `<input type="text" data-k="${x.k}" placeholder="${esc(x.ph || "")}" maxlength="200">`;
+  if (x.t === "long") f = `<textarea data-k="${x.k}" placeholder="${esc(x.ph || "")}" maxlength="1000"></textarea>`;
+  if (x.t === "multi") f = `<div class="chips">${x.o.map(o => `<button type="button" class="chip" aria-pressed="false" data-chip="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+  if (x.t === "photos") f = `<div data-ph="${x.k}"></div>`;
+  if (x.t === "links") f = `<div class="lk">${[0,1,2].map(j => `<input type="url" data-link="${j}" placeholder="https://…" maxlength="500">`).join("")}</div>`;
+  return `<div class="bq" data-i="${i}"><div class="n">${astI.replace('aria-hidden="true"','width="14" height="14" aria-hidden="true"')} ${i+1} de ${BQ.length}</div><h2>${esc(bfill(x.q))}</h2>${x.h ? `<p class="help">${esc(x.h)}</p>` : ""}${f}<div class="berr" aria-live="polite"></div>
+    <div class="bact"><button class="bok" type="button" data-bnext>${i === BQ.length - 1 ? "Revisar →" : "OK ✓"}</button>${x.req ? "" : `<button class="bskip" type="button" data-bnext>Pular</button>`}</div></div>`;
+};
+const buildBf = () => {
+  $("bqs").innerHTML = BQ.map(bqHtml).join("")
+    + `<div class="bq" data-i="${BR}"><div class="n">Revisão</div><h2>Confira o seu briefing</h2><ul class="brev" id="brev"></ul><div class="berr" aria-live="polite"></div><div class="bact"><button class="bok" type="button" data-bsend>Enviar briefing →</button></div><div class="bprog" id="bsendp" hidden><i></i></div></div>`
+    + `<div class="bq" data-i="${BD}"><div class="n">${astI.replace('aria-hidden="true"','width="14" height="14" aria-hidden="true"')} Enviado</div><h2>Briefing recebido. Obrigado!</h2><p class="help">O Abner vai olhar tudo e montar a direção criativa do seu ensaio. Você acompanha cada passo por esta página.</p><div class="bact"><button class="bok" type="button" id="bdone">Voltar para a página</button></div></div>`;
+  BQ.forEach(x => { if (x.t === "photos") $("bqs").querySelector(`[data-ph="${x.k}"]`).innerHTML = photosHtml(x); });
+};
+const bqs = () => [...$("bqs").querySelectorAll(".bq")];
+const bshow = (i, dir = 1) => {
+  const all = bqs(); all[bcur]?.classList.remove("on","back"); bcur = i;
+  const el = all[bcur]; if (i === BR) bReview();
+  el.classList.add("on"); if (dir < 0) el.classList.add("back");
+  $("bprog").style.width = Math.min(100, bcur / BD * 100) + "%";
+  setTimeout(() => el.querySelector("input,textarea,.chip,.bok")?.focus({preventScroll:true}), 300);
+};
+const bread = i => {
+  const x = BQ[i], el = bqs()[i];
+  if (x.t === "text" || x.t === "long") B[x.k] = el.querySelector("[data-k]").value.trim();
+  if (x.t === "links") B.links = [...el.querySelectorAll("[data-link]")].map(n => n.value.trim());
+  let m = "";
+  if (x.req && x.t === "text" && !B[x.k]) m = "Escreva pelo menos uma palavra.";
+  if (x.req && x.t === "multi" && !B.uso.length) m = "Escolha pelo menos uma opção.";
+  if (x.t === "links") { B.links = B.links.map(u => u && !/^https?:\/\//i.test(u) ? "https://" + u : u); if (B.links.some(u => u && !/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(u))) m = "Um dos links parece incompleto."; }
+  el.querySelector(".berr").textContent = m; return !m;
+};
+const bnext = () => { if (bcur >= BR || !bread(bcur)) return; if (bediting || bcur === BQ.length - 1) { bediting = false; bshow(BR); } else bshow(bcur + 1); };
+const bReview = () => {
+  const val = x => x.t === "multi" ? B.uso.join(", ") : x.t === "photos" ? `${B[x.k].length} nova${B[x.k].length === 1 ? "" : "s"}${clientCount(x.secao) ? ` + ${clientCount(x.secao)} já enviada${clientCount(x.secao) === 1 ? "" : "s"}` : ""}` : x.t === "links" ? B.links.filter(Boolean).join("\n") : B[x.k];
+  $("brev").innerHTML = BQ.map((x,i) => `<li><span class="k">${esc(x.l.replace("visto", g("vista","visto")))}</span><span class="v">${esc(val(x) || "—")}</span><button type="button" data-bedit="${i}">Editar</button></li>`).join("");
+};
+const bpost = body => fetch(SCRIPT_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(body)}).then(r => r.json()).catch(() => ({ok:false}));
+const bsend = async () => {
+  const el = bqs()[BR], btn = el.querySelector("[data-bsend]"), prog = $("bsendp"), err = el.querySelector(".berr");
+  const fotos = [...B.refs.map(f => ({...f, secao:"poses"})), ...B.roupas.map(f => ({...f, secao:"figurino"}))];
+  const total = fotos.length + 1; let done = 0;
+  btn.disabled = true; prog.hidden = false; err.textContent = "";
+  const tick = t => { done++; prog.firstElementChild.style.width = (done / total * 100) + "%"; btn.textContent = t; };
+  for (const f of fotos) {
+    btn.textContent = `Enviando foto ${done + 1} de ${fotos.length}…`;
+    const j = await bpost({action:"upload", p:token, secao:f.secao, data:f.data});
+    if (!j.ok && j.msg) err.textContent = j.msg;
+    tick(`Enviando foto ${Math.min(done + 1, fotos.length)} de ${fotos.length}…`);
+  }
+  btn.textContent = "Salvando o briefing…";
+  const j = await bpost({action:"briefing", p:token, palavras:B.palavras, uso:B.uso, links:B.links.filter(Boolean), cores:B.cores, evitar:B.evitar, extra:B.extra});
+  if (!j.ok) { btn.disabled = false; btn.textContent = "Tentar de novo →"; err.textContent = j.msg || "Não conseguimos enviar. Confira sua conexão e tente de novo."; return; }
+  tick("Pronto");
+  B.refs = []; B.roupas = [];
+  try { const d = await load(true); if (d.ok) S = d.projeto; } catch {}
+  bshow(BD);
+};
+const openBf = () => {
+  if (!$("bqs").children.length) buildBf();
+  else BQ.forEach(x => { if (x.t === "photos") $("bqs").querySelector(`[data-ph="${x.k}"]`).innerHTML = photosHtml(x); });
+  $("bf").classList.add("on"); document.body.style.overflow = "hidden"; bshow(bcur >= BR ? 0 : bcur);
+};
+const closeBf = () => { $("bf").classList.remove("on"); document.body.style.overflow = ""; };
+const bsmall = file => new Promise(async res => {
+  try { const bm = await createImageBitmap(file), k = Math.min(1, 1600 / Math.max(bm.width, bm.height)); const c = document.createElement("canvas"); c.width = Math.round(bm.width*k); c.height = Math.round(bm.height*k); c.getContext("2d").drawImage(bm, 0, 0, c.width, c.height); const url = c.toDataURL("image/jpeg", .82); res({url, data:url.split(",")[1]}); } catch { res(null); }
+});
+$("bfile").addEventListener("change", async e => {
+  const x = BQ.find(q => q.k === bfileFor); if (!x) return;
+  const room = LIMITE - clientCount(x.secao) - B[x.k].length;
+  const files = [...e.target.files], el = bqs()[bcur].querySelector(".berr");
+  el.textContent = files.length > room ? `Só cabem mais ${room} foto${room === 1 ? "" : "s"} aqui. Escolha as melhores.` : "";
+  for (const f of files.slice(0, Math.max(0, room))) { const s2 = await bsmall(f); if (s2) B[x.k].push(s2); else el.textContent = "Um dos arquivos não é uma foto."; }
+  $("bqs").querySelector(`[data-ph="${x.k}"]`).innerHTML = photosHtml(x);
+});
+$("bqs").addEventListener("click", e => {
+  const c = e.target.closest("[data-chip]"); if (c) { const v = c.dataset.chip, on = c.getAttribute("aria-pressed") !== "true"; c.setAttribute("aria-pressed", on); B.uso = on ? [...B.uso, v] : B.uso.filter(u => u !== v); return; }
+  const a = e.target.closest("[data-add]"); if (a) { bfileFor = a.dataset.add; $("bfile").value = ""; $("bfile").click(); return; }
+  const rm = e.target.closest("[data-rm]"); if (rm) { const x = BQ.find(q => q.k === rm.dataset.rm); B[x.k].splice(+rm.dataset.i, 1); $("bqs").querySelector(`[data-ph="${x.k}"]`).innerHTML = photosHtml(x); return; }
+  const ed = e.target.closest("[data-bedit]"); if (ed) { bediting = true; bshow(+ed.dataset.bedit, -1); return; }
+  if (e.target.closest("[data-bsend]")) { bsend(); return; }
+  if (e.target.closest("[data-bnext]")) bnext();
+  if (e.target.closest("#bdone")) { closeBf(); render(); location.hash = "briefing"; }
+});
+$("bf").addEventListener("keydown", e => {
+  if (e.key === "Escape") { closeBf(); return; }
+  const x = BQ[bcur];
+  if (e.key === "Enter" && x && x.t !== "long" && e.target.tagName !== "BUTTON") { e.preventDefault(); bnext(); }
+});
+$("bclose").addEventListener("click", closeBf);
+document.addEventListener("click", e => { if (e.target.closest("[data-brief]")) openBf(); });
 
 /* lightbox */
 let lbList = [], lbI = 0;
