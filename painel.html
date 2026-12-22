@@ -195,7 +195,7 @@ if (/[?&]demo/.test(location.search)) {
 </script>
 <script>
 (() => {
-const PAINEL_APP = "https://script.google.com/macros/s/PAINEL_DEPLOY/exec?painel";
+const PAINEL_APP = "https://script.google.com/macros/s/AKfycbwFAtJAgpfejaQ7nlBLLHEFEpuzdTSapCIOKQwdMhZMZA-Mnb2sSiH1ArfiMAy3wx963w/exec?painel";
 const demo = /[?&]demo/.test(location.search);
 const hasGAS = typeof google !== "undefined" && google.script && google.script.run;
 if (!hasGAS && !demo) { location.replace(PAINEL_APP); return; }
