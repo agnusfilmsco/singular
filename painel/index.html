@@ -104,6 +104,19 @@ h1,h2,h3,.tt{font-family:"Inter Tight",sans-serif;letter-spacing:-.01em;margin:0
 .flag{font-size:12.5px;padding:4px 10px;border-radius:8px;background:var(--card2);color:var(--mute);align-self:flex-start}
 .flag.ok{color:var(--good)}
 .flag.late{color:#0b0b0b;background:var(--or)}
+.flag.warn{color:#e9c46a}
+.pc .sig{font-size:12.5px;color:var(--mute);margin-top:-4px}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.tl li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 12px;border-radius:10px}
+.tl li:nth-child(odd){background:var(--card)}
+.tl i{width:18px;height:18px;border-radius:50%;border:1.5px solid #4a4844;margin-top:2px;display:grid;place-items:center;font-style:normal;font-size:11px;color:#0b0b0b}
+.tl li.ok i{background:var(--or);border-color:var(--or)}
+.tl li.ok i::before{content:"✓"}
+.tl li.part i{border-color:var(--or)}
+.tl b{font-weight:600;font-size:14.5px}
+.tl small{display:block;color:var(--mute);font-size:12.5px}
+.tl time{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.wamsg{width:100%;min-height:96px;resize:vertical;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none;margin-top:8px}
 /* gaveta */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
 .scrim.on{opacity:1;pointer-events:auto}
@@ -197,10 +210,10 @@ textarea.obs:focus{border-color:var(--or)}
 if (/[?&]demo/.test(location.search)) {
   const P0 = {codigo:"abc123def45678", link:"https://singular.agnusfilm.com.br/projeto.html?p=abc123def45678", nome:"Carla Mendes", tratamento:"Ela", empresa:"Mendes Arquitetura", cargo:"Fundadora", numero:"01", email:"carla@exemplo.com", whatsapp:"61999990000", pasta:"https://drive.google.com/",
     etapas:[{d:"2026-12-20",hora:"",status:"Agora"},{d:"2027-01-08",hora:"10:00",status:"Próxima"},{d:"2027-01-15",hora:"14:00",status:"Próxima"},{d:"",hora:"",status:"Próxima"},{d:"",hora:"",status:"Próxima"}],
-    briefing:{enviado:"",palavras:"",uso:"",links:[],cores:"",evitar:"",extra:""}, fotos:{poses:[],figurino:[]}};
+    briefing:{enviado:"",palavras:"",uso:"",links:[],cores:"",evitar:"",extra:""}, fotos:{poses:[{url:"",cliente:true},{url:"",cliente:true}],figurino:[]}, rastro:{selAberto:"2026-12-18T14:02",primeira:"2026-12-18T14:03",ultima:"2026-12-19T09:12",visitas:3,iniciado:"2026-12-19T09:13",tela:4}};
   const P1 = {...P0, codigo:"zzz999yyy88877", nome:"Rafael Torres", tratamento:"Ele", empresa:"Torres Contabilidade", cargo:"Sócio", numero:"02",
     etapas:[{d:"2026-12-26",hora:"",status:"Concluída"},{d:"2027-01-09",hora:"",status:"Agora"},{d:"",hora:"",status:"Próxima"},{d:"",hora:"",status:"Próxima"},{d:"",hora:"",status:"Próxima"}],
-    briefing:{enviado:"2026-12-21T18:40",palavras:"sério, acessível, confiável",uso:"LinkedIn, Site",links:["https://pinterest.com/rafael/ensaio"],cores:"Azul marinho e cinza",evitar:"Fundo branco chapado",extra:""}, fotos:{poses:[],figurino:[]}};
+    briefing:{enviado:"2026-12-21T18:40",palavras:"sério, acessível, confiável",uso:"LinkedIn, Site",links:["https://pinterest.com/rafael/ensaio"],cores:"Azul marinho e cinza",evitar:"Fundo branco chapado",extra:""}, fotos:{poses:[],figurino:[]}, rastro:{selAberto:"2026-12-18T11:30",primeira:"2026-12-18T11:31",ultima:"2026-12-21T18:41",visitas:2,iniciado:"2026-12-21T18:20",tela:8}};
   const I = (r, nome, st, extra = {}) => ({r, data:"2026-12-1"+(r%9)+"T10:2"+r, nome, email:nome.split(" ")[0].toLowerCase()+"@exemplo.com", whatsapp:"(61) 99999-000"+r, empresa:"Empresa "+r, cargo:"Fundador(a)", instagram:"@perfil"+r, cidade:"Brasília e entorno", tamanho:"Só eu", imagem:"Quero ser referência no meu mercado e passar segurança.", motivo:"Vou lançar um novo serviço em março.", intencao:"Quero ser uma das 5 pessoas", origem:"Instagram da Agnus", status:st, pessoa:"", emailInsc:"2026-12-15T09:53", emailRes:"", obs:"", ...extra});
   const DB = {collection:"Collection 001", vagas:5, agora:"2026-12-22T12:40", inscritos:[I(2,"Maria Eduarda Moreira","Novo"), I(3,"Carla Mendes","Selecionado",{pessoa:"1",emailRes:"2026-12-18T11:00"}), I(4,"Rafael Torres","Selecionado",{pessoa:"2",emailRes:"2026-12-18T11:05"}), I(5,"Lucas Prado","Em análise"), I(6,"Bianca Reis","Lista de espera",{emailRes:"2026-12-19T09:00"}), I(7,"João Pedro Lima","Não selecionado",{emailRes:"2026-12-19T09:10"})], projetos:[P0, P1]};
   window.DEMO = {
@@ -313,17 +326,51 @@ const insHtml = () => {
   return `<div class="bar"><div class="chips">${chips}</div><input class="search" id="q" type="search" placeholder="Buscar por nome, empresa, e-mail" value="${esc(q)}" aria-label="Buscar"></div>
   <div class="list">${L.length ? L.map(i => `<button class="row" type="button" data-ins="${i.r}">
     <div><div class="n">${esc(i.nome)}</div><div class="co">${esc([i.cargo, i.empresa].filter(Boolean).join(" · "))}</div></div>
-    <div class="c">${esc(i.cidade)}</div><div class="d">${dt(i.data)}</div>
+    <div class="c">${esc(i.cidade)}</div><div class="d">${dt(i.data)}${i.abriuRes || i.abriuInsc ? `<br>abriu e-mail` : ""}</div>
     <div><span class="pill ${pcls(i.status)}">${esc(i.status)}${i.pessoa && i.status === "Selecionado" ? " · #" + esc(String(i.pessoa).padStart(2,"0")) : ""}</span></div><div class="ar">›</div></button>`).join("") : `<div class="empty">Nenhuma inscrição ${filtro === "Todos" ? "ainda" : "com esse filtro"}.</div>`}</div>`;
 };
 const etapaAtual = p => { const i = p.etapas.findIndex(e => e.status === "Agora"); return i >= 0 ? i : p.etapas.findIndex(e => e.status !== "Concluída"); };
+const acompHtml = p => {
+  const r = p.rastro || {}, B = p.briefing, ins = D.inscritos.find(i => i.email.toLowerCase() === String(p.email).toLowerCase()) || {};
+  const it = (ok, part, t, sub, when) => `<li class="${ok ? "ok" : part ? "part" : ""}"><i></i><div><b>${t}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</div><time>${when ? dt(when) : ""}</time></li>`;
+  const fr = nCli(p.fotos.poses), ff = nCli(p.fotos.figurino);
+  const nome = p.nome.split(" ")[0], A = acomp(p);
+  const msg = B.enviado
+    ? `Oi, ${nome}! Aqui é o Abner, da Agnus. Recebi seu briefing, obrigado! Vou montar a direção criativa e já criar nosso grupo com o diretor criativo para combinarmos o ensaio. ✱`
+    : `Oi, ${nome}! Aqui é o Abner, da Agnus. Que alegria ter você no Singular ✱ O primeiro passo é o seu briefing, leva uns 10 minutos: ${p.link}#briefing\nVou criar nosso grupo com o diretor criativo para tocarmos as próximas etapas. Qualquer dúvida, me chama!`;
+  return `<div class="sec"><div class="tt">Acompanhamento · ${esc(A.sinal.toLowerCase())}</div><ul class="tl">
+    ${it(ins.emailRes, false, "E-mail de seleção enviado", "", ins.emailRes)}
+    ${it(r.selAberto, false, "Abriu o e-mail", r.selAberto ? "" : "ainda não", r.selAberto)}
+    ${it(r.visitas, false, "Abriu a página dela", r.visitas ? `${r.visitas} visita${r.visitas === 1 ? "" : "s"} · última ${dt(r.ultima)}` : "ainda não", r.primeira)}
+    ${it(r.tela || B.enviado, false, "Começou o briefing", r.tela ? `parou na tela ${Math.min(r.tela, 8)} de 8` : "ainda não", r.iniciado)}
+    ${it(fr + ff >= 10 || (B.enviado && fr + ff), fr + ff, "Fotos enviadas", `referências ${fr}/5 · roupas ${ff}/5`, "")}
+    ${it(B.enviado, false, "Briefing enviado", B.enviado ? "" : (p.etapas[0].d ? "prazo " + dia(p.etapas[0].d) : "sem prazo definido"), B.enviado)}
+  </ul>
+  ${wa(p.whatsapp) ? `<div class="sub">Mensagem pronta para o WhatsApp</div><textarea class="wamsg" id="wamsg">${esc(msg)}</textarea><div class="mini"><a class="btn or" id="waGo" target="_blank" rel="noopener" href="${wa(p.whatsapp)}?text=${encodeURIComponent(msg)}" style="text-decoration:none;color:#0b0b0b">Chamar no WhatsApp ↗</a><span class="note" style="margin:0">Depois, crie o grupo com você e o diretor criativo pelo celular.</span></div>` : ""}
+  </div>`;
+};
+const nCli = arr => (arr || []).filter(f => f.cliente).length;
+const diasDesde = s => { if (!s) return null; const d = (Date.parse(hoje() + "T12:00") - Date.parse(s.split("T")[0] + "T12:00")) / 864e5; return Math.max(0, Math.round(d)); };
+const acomp = p => {
+  const r = p.rastro || {}, B = p.briefing, prazo = p.etapas[0].d, venc = prazo && prazo < hoje() && !B.enviado;
+  const fotos = `fotos ${nCli(p.fotos.poses)}/5 + ${nCli(p.fotos.figurino)}/5`;
+  let t, c = "";
+  if (B.enviado) { t = `✓ Briefing enviado ${dt(B.enviado).split(" ·")[0]}`; c = "ok"; }
+  else if (r.tela) { t = `Briefing em andamento · tela ${Math.min(r.tela, 8)} de 8 · ${fotos}`; c = "warn"; }
+  else if (r.visitas) t = "Abriu a página · ainda não começou o briefing";
+  else if (r.selAberto) t = "Abriu o e-mail · ainda não clicou";
+  else t = "E-mail ainda não aberto";
+  if (venc) { t += ` · prazo ${dia(prazo)} vencido`; c = "late"; }
+  const ultimo = [r.ultima, r.selAberto, B.enviado].filter(Boolean).sort().pop();
+  const d = diasDesde(ultimo);
+  return { t, c, sinal: ultimo ? (d === 0 ? "Último sinal hoje" : `Último sinal há ${d} dia${d === 1 ? "" : "s"}`) : "Nenhum sinal ainda", parado: !B.enviado && (d === null || d >= 2) };
+};
 const projHtml = () => {
   if (!D.projetos.length) return `<div class="empty">Os projetos aparecem aqui quando você seleciona alguém.</div>`;
   return `<div class="pgrid">${D.projetos.slice().sort((a, b) => a.numero.localeCompare(b.numero)).map(p => {
     const k = etapaAtual(p), B = p.briefing, prazo = p.etapas[0].d;
-    const flag = B.enviado ? `<span class="flag ok">✓ Briefing recebido ${dt(B.enviado).split(" ·")[0]}</span>`
-      : prazo && prazo < hoje() ? `<span class="flag late">Briefing atrasado · prazo ${dia(prazo)}</span>`
-      : `<span class="flag">Briefing pendente${prazo ? " · até " + dia(prazo) : " · sem prazo"}</span>`;
+    const A = acomp(p);
+    const flag = `<span class="flag ${A.c}">${esc(A.t)}</span><span class="sig">${esc(A.sinal)}${A.parado ? " · vale um empurrão" : ""}</span>`;
     return `<button class="pc" type="button" data-proj="${esc(p.codigo)}"><div class="hd"><div><h3>${esc(p.nome)}</h3><div class="co">${esc([p.cargo, p.empresa].filter(Boolean).join(" · "))}</div></div><span class="num">#${esc(p.numero)}</span></div>
       <div class="seg">${p.etapas.map(e => `<i class="${e.status === "Concluída" ? "done" : e.status === "Agora" ? "now" : ""}"></i>`).join("")}</div>
       <div class="st">${k < 0 ? "<b>Projeto concluído</b>" : `Etapa atual: <b>${ETAPAS[k]}</b>${p.etapas[k].d ? " · " + dia(p.etapas[k].d) : ""}`}</div>${flag}</button>`;
@@ -344,7 +391,10 @@ const openIns = r => {
       <div class="acts">${act("Selecionado","Selecionar","cria a página e envia o e-mail","sel")}${act("Lista de espera","Lista de espera","chamar se abrir vaga")}${act("Não selecionado","Não selecionado","envia o e-mail de retorno")}</div>
       <div class="mini"><button type="button" data-st="Em análise">Marcar como em análise</button>${i.status !== "Novo" ? `<button type="button" data-st="Novo">Voltar para novo</button>` : ""}</div>
       ${cheio ? `<p class="note warn">As ${D.vagas} vagas já estão ocupadas. Para selecionar, mude antes alguém de Selecionado.</p>` : ""}
-      ${i.emailRes ? `<p class="note">E-mail de resultado enviado em ${dt(i.emailRes)}.</p>` : ""}
+      <ul class="tl" style="margin-top:14px">
+        <li class="${i.abriuInsc ? "ok" : i.emailInsc ? "part" : ""}"><i></i><div><b>E-mail de inscrição</b><small>${i.emailInsc ? "enviado " + dt(i.emailInsc) : "não enviado"}${i.emailInsc ? (i.abriuInsc ? " · aberto " + dt(i.abriuInsc) : " · ainda não aberto") : ""}</small></div><time></time></li>
+        ${i.emailRes ? `<li class="${i.abriuRes ? "ok" : "part"}"><i></i><div><b>E-mail de resultado</b><small>enviado ${dt(i.emailRes)}${i.abriuRes ? " · aberto " + dt(i.abriuRes) : " · ainda não aberto"}</small></div><time></time></li>` : ""}
+      </ul>
     </div>
     <div class="sec"><div class="tt">Respostas</div><div class="qa">
       ${qa("Como quer ser visto", i.imagem, 1)}${qa("Por que agora", i.motivo, 1)}${qa("Cargo", i.cargo)}${qa("Tamanho da empresa", i.tamanho)}${qa("Cidade", i.cidade)}${qa("Como conheceu", i.origem)}${qa("Intenção na entrada", i.intencao)}${qa("Instagram", i.instagram)}${qa("E-mail", i.email)}${qa("WhatsApp", i.whatsapp)}${qa("Inscrição", dt(i.data))}
@@ -376,9 +426,10 @@ const openProj = c => {
   const B = p.briefing;
   const fot = (l, arr) => arr.length ? `<div class="sub">${l} · ${arr.length}</div><div class="ph">${arr.map(f => `<a href="${esc(String(f.url).replace(/sz=w\d+/, "sz=w2000"))}" target="_blank" rel="noopener"><img src="${esc(f.url)}" alt="" referrerpolicy="no-referrer" loading="lazy"></a>`).join("")}</div>` : "";
   $("drawer").innerHTML = `<div class="dh"><div><span class="pill Selecionado">#${esc(p.numero)}</span><h2 id="dTitle" style="margin-top:10px">${esc(p.nome)}</h2><div class="co">${esc([p.cargo, p.empresa].filter(Boolean).join(" · "))}</div>
-    <div class="links"><a class="btn or" target="_blank" rel="noopener" href="${esc(p.link)}">Página do cliente ↗</a>${p.pasta ? `<a class="btn" target="_blank" rel="noopener" href="${esc(p.pasta)}">Drive ↗</a>` : ""}${wa(p.whatsapp) ? `<a class="btn" target="_blank" rel="noopener" href="${wa(p.whatsapp)}">WhatsApp ↗</a>` : ""}<button class="btn" type="button" id="copyLink">Copiar link</button></div></div>
+    <div class="links"><a class="btn or" target="_blank" rel="noopener" href="${esc(p.link + (p.link.includes("?") ? "&" : "?") + "interno=1")}">Página do cliente ↗</a>${p.pasta ? `<a class="btn" target="_blank" rel="noopener" href="${esc(p.pasta)}">Drive ↗</a>` : ""}${wa(p.whatsapp) ? `<a class="btn" target="_blank" rel="noopener" href="${wa(p.whatsapp)}">WhatsApp ↗</a>` : ""}<button class="btn" type="button" id="copyLink">Copiar link</button></div></div>
     <button class="x" type="button" data-close aria-label="Fechar">×</button></div>
   <div class="db">
+    ${acompHtml(p)}
     <div class="sec"><div class="tt">Tratamento nos textos</div><div class="tg" role="group">${["Ela","Ele"].map(t => `<button type="button" data-tr="${t}" aria-pressed="${p.tratamento === t}">${t}</button>`).join("")}</div></div>
     <div class="sec"><div class="tt">Etapas</div><div class="et">${p.etapas.map((e, k) => `<div class="er ${e.status === "Agora" ? "now" : ""}" data-k="${k}">
       <div class="nm">00${k+1} · ${ETAPAS[k]}<small>${k === 0 ? "prazo para enviar" : k === 4 ? "início" : "data"}</small></div>
@@ -427,6 +478,7 @@ document.addEventListener("click", e => {
 document.addEventListener("input", e => {
   if (e.target.id === "q") { q = e.target.value; const pos = e.target.selectionStart; render(); const s = $("q"); s.focus(); s.setSelectionRange(pos, pos); }
   const f = e.target.closest(".er input"); if (f) { edit[f.dataset.f] = f.value; markDirty(); }
+  if (e.target.id === "wamsg") { const a = $("waGo"); a.href = a.href.split("?")[0] + "?text=" + encodeURIComponent(e.target.value); }
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("modal").classList.contains("on") && aberto) closeDrawer(); });
 

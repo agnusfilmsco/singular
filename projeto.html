@@ -460,7 +460,7 @@ const render = () => {
 /* dados */
 const fail = (t, p) => { if (t) $("failT").textContent = t; if (p) $("failP").textContent = p; document.body.className = "failed"; };
 const load = async (fresh) => {
-  const r = await fetch(`${SCRIPT_URL}?p=${encodeURIComponent(token)}${fresh ? "&fresh=1" : ""}`, {cache:"no-store"});
+  const r = await fetch(`${SCRIPT_URL}?p=${encodeURIComponent(token)}${fresh ? "&fresh=1" : ""}${/[?&]interno/.test(location.search) ? "&nv=1" : ""}`, {cache:"no-store"});
   return r.json();
 };
 (async () => {
@@ -556,7 +556,10 @@ const buildBf = () => {
   BQ.forEach(x => { if (x.t === "photos") $("bqs").querySelector(`[data-ph="${x.k}"]`).innerHTML = photosHtml(x); });
 };
 const bqs = () => [...$("bqs").querySelectorAll(".bq")];
+let telaMax = 0;
+const avisarTela = n => { if (n <= telaMax || /[?&]interno/.test(location.search)) return; telaMax = n; fetch(SCRIPT_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify({action:"progresso", p:token, tela:n})}).catch(() => {}); };
 const bshow = (i, dir = 1) => {
+  if (i < BQ.length) avisarTela(i + 1);
   const all = bqs(); all[bcur]?.classList.remove("on","back"); bcur = i;
   const el = all[bcur]; if (i === BR) bReview();
   el.classList.add("on"); if (dir < 0) el.classList.add("back");
